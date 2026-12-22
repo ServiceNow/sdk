@@ -1,8 +1,16 @@
 ---
 name: now-sdk
-description: Use whenever the user mentions fluent, ServiceNow, or the now-sdk, OR when the user prompts for edits within a fluent application (identified by a now.config.json at the project root). Also use when the user needs live instance data — looking up a sys_id, inspecting table columns or schema, checking whether a record already exists, fetching choice values, or reading role or scope info.
+description: Use when the user works on a ServiceNow Fluent application (a project with a now.config.json at the root) or asks about the ServiceNow Fluent SDK (@servicenow/sdk, now-sdk, Fluent .now.ts files). Also use when the user needs live instance data through the SDK — looking up a sys_id, inspecting table columns or schema, checking whether a record already exists, fetching choice values, or reading role or scope info. Do not use for general ServiceNow product, licensing or pricing questions, ITSM ticket work outside Fluent apps, or unrelated tools named "fluent" (Fluentd, Fluent Bit, Project Fluent, UI "fluent" libraries).
 argument-hint: "[topic or table]"
 ---
+
+## Before running any SDK command
+
+Every `npx @servicenow/sdk ...` command below assumes the SDK is already installed locally. Do not let `npx` download it silently.
+
+- Find the project root (the directory containing `now.config.json`) and confirm the SDK is installed there by running `npx --no-install @servicenow/sdk --version`.
+- If that fails because the package is not installed, stop and ask the user before downloading `@servicenow/sdk` (for example with `npm install` or a plain `npx`). Do not download it without their approval.
+- Ask the user before running `query`, since it reads data from a live ServiceNow instance using their configured authentication.
 
 ## Getting oriented — required before other work
 
