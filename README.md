@@ -97,7 +97,7 @@ The [`providers/kiro/`](providers/kiro/) directory contains a Power with steerin
 
 1. Run the following command to install the plugin:
    ```
-   agy plugin install https://github.com/ServiceNow/sdk/tree/master/providers/antigravity
+   agy plugin install https://github.com/ServiceNow/sdk/tree/master/providers/antigravity/plugin
    ```
 2. Restart Antigravity to load the plugin.
 
