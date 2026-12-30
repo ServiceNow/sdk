@@ -1,12 +1,21 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "servicenow-sdk",
+  "displayName": "ServiceNow SDK",
+  "version": "1.3.0",
   "description": "Create, edit, and deploy ServiceNow applications with the Fluent SDK effortlessly through Antigravity",
-  "version": "1.2.0",
+  "logo": "assets/logo.png",
   "author": {
     "name": "ServiceNow",
     "url": "https://www.servicenow.com"
   },
   "homepage": "https://servicenow.github.io/sdk/",
   "repository": "https://github.com/ServiceNow/sdk",
-  "keywords": ["servicenow", "fluent", "now-sdk", "platform"]
+  "license": "MIT",
+  "keywords": ["servicenow", "fluent", "now-sdk", "platform"],
+  "suggestedPrompts": [
+    "Explain how to define a BusinessRule in ServiceNow Fluent",
+    "Review the now.config.json and Fluent project structure in this repo",
+    "Query my ServiceNow instance to inspect columns on the incident table"
+  ]
 }

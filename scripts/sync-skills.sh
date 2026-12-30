@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Copies the canonical skills/now-sdk/SKILL.md into each provider plugin
-# directory. Run this after editing skills/now-sdk/SKILL.md.
+# Copies the canonical skills/now-sdk/SKILL.md, and the root LICENSE, into each
+# provider plugin directory. Run this after editing either file.
 #
 # Provider copies must be real files (not symlinks) because plugin
 # marketplaces that fetch this repo via a git-subdir source only pull the
@@ -24,5 +24,15 @@ for target in "${targets[@]}"; do
   fi
   mkdir -p "$(dirname "$target")"
   cp "$canonical" "$target"
+  echo "synced ${target#"$repo_root"/}"
+done
+
+# Plugin marketplaces that scope to a provider path need their own LICENSE.
+license_targets=(
+  "$repo_root/providers/antigravity/plugin/LICENSE"
+)
+
+for target in "${license_targets[@]}"; do
+  cp "$repo_root/LICENSE" "$target"
   echo "synced ${target#"$repo_root"/}"
 done
