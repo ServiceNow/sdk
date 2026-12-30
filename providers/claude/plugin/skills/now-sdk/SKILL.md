@@ -8,8 +8,8 @@ argument-hint: "[topic or table]"
 
 Every `npx @servicenow/sdk ...` command below assumes the SDK is already installed locally. Do not let `npx` download it silently.
 
-- Find the project root (the directory containing `now.config.json`) and confirm the SDK is installed there by running `npx --no-install @servicenow/sdk --version`.
-- If that fails because the package is not installed, stop and ask the user before downloading `@servicenow/sdk` (for example with `npm install` or a plain `npx`). Do not download it without their approval.
+- Find the project root (the directory containing `now.config.json`) and confirm the SDK is installed for that project: `node_modules/@servicenow/sdk` must exist in the project root or in its workspace root. A global or `npx`-cached copy does not count.
+- If it is not there, stop and tell the user that the project's dependencies need to be installed first, using the project's package manager. Do not install or download `@servicenow/sdk` without their approval.
 - Ask the user before running `query`, since it reads data from a live ServiceNow instance using their configured authentication.
 
 ## Getting oriented — required before other work
